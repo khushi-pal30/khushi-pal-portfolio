@@ -79,7 +79,7 @@ const pct = (v: number, total: number) => `${(v / total) * 100}%`;
 const titleStyle: CSSProperties = { fontSize: "clamp(10.5px, 3.3cqw, 15px)", lineHeight: 1.15 };
 const subtitleStyle: CSSProperties = { fontSize: "clamp(8.5px, 2.2cqw, 11px)", lineHeight: 1.5 };
 const badgeStyle: CSSProperties = { fontSize: "clamp(7.5px, 2.1cqw, 10px)", lineHeight: 1 };
-const panelLabelStyle: CSSProperties = { fontSize: "clamp(9.5px, 2.8cqw, 14px)", lineHeight: 1 };
+const panelLabelStyle: CSSProperties = { fontSize: "clamp(9px, 2.5cqw, 13px)", lineHeight: 1.1 };
 
 const TechStackDiagram = () => {
   return (
@@ -94,7 +94,7 @@ const TechStackDiagram = () => {
       />
 
       {/* inner padded canvas — keeps every box/line clear of the frame border */}
-      <div className="absolute inset-[3.5%]">
+      <div className="absolute inset-[3.5%] overflow-hidden">
         {/* connector lines */}
         <svg
           className="absolute inset-0 w-full h-full text-primary/70"
@@ -109,27 +109,30 @@ const TechStackDiagram = () => {
           </defs>
           <g stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M340,115 L340,175" markerEnd="url(#arrow)" />
-            <path d="M490,235 L520,235" markerEnd="url(#arrow)" />
-            <path d="M340,305 L340,365" />
+            <path d="M490,235 L496,235" markerEnd="url(#arrow)" />
+            <path d="M340,320 L340,365" />
             <path d="M130,365 L550,365" />
             <path d="M130,365 L130,395" markerEnd="url(#arrow)" />
             <path d="M340,365 L340,395" markerEnd="url(#arrow)" />
             <path d="M550,365 L550,395" markerEnd="url(#arrow)" />
-            <path d="M340,515 L340,605" markerEnd="url(#arrow)" />
-            <path d="M130,515 L130,665 L250,665" markerEnd="url(#arrow)" />
-            <path d="M550,515 L550,665 L430,665" markerEnd="url(#arrow)" />
+            <path d="M340,525 L340,610" markerEnd="url(#arrow)" />
+            <path d="M130,525 L130,670 L250,670" markerEnd="url(#arrow)" />
+            <path d="M555,525 L555,670 L430,670" markerEnd="url(#arrow)" />
           </g>
         </svg>
 
-        {/* side panel (REST API / Auth / Permissions / JSON) */}
+        {/* side panel (REST API / Auth / Permissions / JSON) — kept fully
+            inside the 0–760 grid (x + width <= GRID_W) so it can never spill
+            past the diagram's own edge on narrow / mobile screens. Height is
+            generous so none of the 4 rows get clipped. */}
         <div
-          className="absolute flex flex-col justify-center gap-2 rounded-xl border border-accent/50 bg-card/60 backdrop-blur-sm px-3 py-3 overflow-hidden"
-          style={{ left: pct(520, GRID_W), top: pct(150, GRID_H), width: pct(250, GRID_W), height: pct(170, GRID_H) }}
+          className="absolute flex flex-col justify-center gap-2 rounded-xl border border-accent/50 bg-card/60 backdrop-blur-sm px-3 py-3"
+          style={{ left: pct(500, GRID_W), top: pct(138, GRID_H), width: pct(250, GRID_W), height: pct(222, GRID_H) }}
         >
           {sidePanelItems.map((item) => (
             <div key={item.label} className="flex items-center gap-2 text-foreground/80 min-w-0">
               <span className="shrink-0 flex items-center justify-center text-primary">{item.icon}</span>
-              <span style={panelLabelStyle} className="whitespace-nowrap">{item.label}</span>
+              <span style={panelLabelStyle} className="whitespace-nowrap overflow-hidden text-ellipsis">{item.label}</span>
             </div>
           ))}
         </div>
@@ -255,7 +258,7 @@ const Hero = () => {
 
           {/* Tech stack diagram column — always after the text column */}
           <motion.div
-            className="lg:col-span-5"
+            className="hidden lg:block lg:col-span-5"
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.15 }}
