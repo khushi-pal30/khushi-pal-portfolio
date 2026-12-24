@@ -231,7 +231,7 @@ const Hero = () => {
                 Contact Me
               </a>
               <a
-                href="/Khushi_Pal_Resume_2.pdf"
+                href="/khushi_python_developer.pdf"
                 download
                 className="inline-flex items-center gap-2 px-2 py-3.5 font-medium text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary transition-colors"
               >
