@@ -41,7 +41,7 @@ export const projects = [
     title: "Fake Reviews Detection For Movies",
     description: "Fake Reviews Detection for Movies is a system that analyzes movie reviews using machine learning techniques to identify and filter out fake or spam reviews.",
     tags: ["Python", "Django", "dbsqlite","ML Model"],
-    image: "/projects/fake.jpeg",
+    image: "/projects/faker.jpeg",
     demoUrl: "",
     repoUrl: ""
   },
